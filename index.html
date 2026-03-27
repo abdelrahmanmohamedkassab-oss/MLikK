@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>👑 ملك الكبده</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary-color: #ff9100;
+    --secondary-color: #ff3d00;
+    --text-light: #000;
+    --text-dark: #fff;
+}
+
+/* الخلفية الثابتة */
+body {
+    margin: 0;
+    font-family: 'Tajawal', sans-serif;
+    color: var(--text-light);
+    background: url('background.jpg') no-repeat center center fixed;
+    background-size: cover;
+    transition: all 0.5s ease;
+}
+
+/* الدارك مود */
+body.dark {
+    filter: brightness(0.5);
+    color: var(--text-dark);
+}
+
+/* الرأس */
+header {
+    position: relative;
+    text-align: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.2);
+}
+
+/* زر الدارك مود */
+.dark-mode-toggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 100;
+    padding: 8px 15px;
+    border-radius: 20px;
+    background: var(--secondary-color);
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 0 10px var(--secondary-color);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--primary-color);
+}
+
+/* العناوين */
+h1 { color: var(--primary-color); font-size: 32px; margin:0; text-shadow: 2px 2px 5px rgba(0,0,0,0.3);}
+p { margin: 5px 0;}
+
+/* تقسيم الأصناف */
+.container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 15px;}
+.menu { flex: 2; display: flex; flex-direction: column; gap: 40px; }
+.section { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px;}
+.section-title { grid-column: 1/-1; text-align: center; font-size: 26px; color: var(--primary-color); margin-bottom: 15px; border-bottom: 2px solid var(--primary-color); padding-bottom: 5px;}
+
+/* بطاقات الأصناف */
+.card { padding: 20px; border-radius: 15px; backdrop-filter: blur(6px); text-align: center; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; background: rgba(0,0,0,0.3); color:#fff; font-weight:bold; }
+.card:hover { transform: translateY(-5px) scale(1.03); box-shadow: 0 0 20px var(--primary-color);}
+button { margin-top: 10px; background: linear-gradient(45deg, var(--secondary-color), var(--primary-color)); color:#fff; border:none; padding:8px 15px; border-radius:25px; cursor:pointer; font-size:14px; }
+button:hover { transform: scale(1.1); box-shadow:0 0 15px var(--primary-color); }
+
+/* السلة */
+.cart { flex: 1; background: rgba(0,0,0,0.3); padding: 20px; border-radius: 20px; min-height:100vh; position: sticky; top:20px;}
+.cart h2 { text-align:center; color: var(--primary-color);}
+.cart-item { margin:10px 0; padding:8px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.2);}
+.cart-item button { padding:2px 8px; font-size:12px; border-radius:5px; background:#ff3d00; color:#fff; border:none; cursor:pointer;}
+.total { font-size:18px; margin-top:20px; font-weight:bold; text-align:center;}
+
+/* فوتر */
+footer { text-align:center; padding:15px; margin-top:20px; background: rgba(0,0,0,0.2); }
+
+/* موبايل */
+@media(max-width:900px){
+    .container{ flex-direction: column; align-items:center;}
+    .cart { width:95%; margin-top:20px; }
+}
+
+/* انيميشن إضافة طلب */
+.flash { animation: flash 0.3s ease-in-out; }
+@keyframes flash {0%{transform:scale(1);box-shadow:0 0 10px var(--primary-color);}50%{transform:scale(1.05);box-shadow:0 0 25px var(--primary-color);}100%{transform:scale(1);box-shadow:0 0 10px var(--primary-color);}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>👑 ملك الكبده</h1>
+<p>أحلى كبده وسجق وحواوشي ومكرونة 🔥</p>
+<p>مواعيد العمل: 11 ص - 4 ص يومياً</p>
+<p>📍 بني سويف - ميدان المديرية - شارع محمد حميده بجوار بنك مصر</p>
+<div class="dark-mode-toggle" onclick="toggleDark()">🌙 دارك مود</div>
+</header>
+
+<div class="container">
+<div class="menu">
+
+<div class="section">
+<div class="section-title">🥪 الساندوتشات</div>
+<div class="card"><h3>كبده فينو</h3><p>18 جنيه</p><button onclick="addItem('كبده فينو',18)">أضف للسلة</button></div>
+<div class="card"><h3>كبدة بلدي</h3><p>18 جنيه</p><button onclick="addItem('كبدة بلدي',18)">أضف للسلة</button></div>
+<div class="card"><h3>سجق (بلدي - فينو)</h3><p>20 جنيه</p><button onclick="addItem('سجق',20)">أضف للسلة</button></div>
+<div class="card"><h3>حواوشي</h3><p>22 جنيه</p><button onclick="addItem('حواوشي',22)">أضف للسلة</button></div>
+</div>
+
+<div class="section">
+<div class="section-title">🍝 المكرونة</div>
+<div class="card"><h3>مكرونة صلصة</h3><p>20 جنيه</p><button onclick="addItem('مكرونة صلصة',20)">أضف للسلة</button></div>
+<div class="card"><h3>مكرونة كبدة</h3><p>45 جنيه</p><button onclick="addItem('مكرونة كبدة',45)">أضف للسلة</button></div>
+<div class="card"><h3>مكرونة سجق</h3><p>45 جنيه</p><button onclick="addItem('مكرونة سجق',45)">أضف للسلة</button></div>
+<div class="card"><h3>مكرونة مكس</h3><p>55 جنيه</p><button onclick="addItem('مكرونة مكس',55)">أضف للسلة</button></div>
+</div>
+
+</div>
+
+<div class="cart">
+<h2>🛒 طلبك</h2>
+<div id="cartItems"></div>
+<div class="total" id="total">الإجمالي: 0 جنيه</div><br>
+<button onclick="sendOrder()">تأكيد الطلب</button>
+</div>
+</div>
+
+<footer>
+<p>📞 دليفري: 01270722057 - 01152931680</p>
+<p>📞 شكاوي: 01202012079</p>
+</footer>
+
+<script>
+let cart=[];
+function addItem(name,price){
+    let item=cart.find(i=>i.name===name);
+    if(item){item.qty++;} else {cart.push({name,price,qty:1});}
+    renderCart();
+    document.getElementById("cartItems").classList.add("flash");
+    setTimeout(()=>{document.getElementById("cartItems").classList.remove("flash");},300);
+}
+function removeItem(name){
+    let item=cart.find(i=>i.name===name);
+    if(item){item.qty--; if(item.qty===0) cart=cart.filter(i=>i.name!==name); renderCart();}
+}
+function renderCart(){
+    let html=""; let total=0;
+    cart.forEach(item=>{total+=item.price*item.qty; html+=`<div class="cart-item">${item.name} × ${item.qty} <button onclick="removeItem('${item.name}')">-</button></div>`;});
+    document.getElementById("cartItems").innerHTML=html;
+    document.getElementById("total").innerText="الإجمالي: "+total+" جنيه";
+}
+function sendOrder(){
+    if(cart.length===0){alert("السلة فارغة!"); return;}
+    let msg="طلب جديد:%0A";
+    cart.forEach(item=>{msg+=item.name+" × "+item.qty+"%0A";});
+    let total=cart.reduce((sum,i)=>sum+i.price*i.qty,0);
+    msg+="الإجمالي: "+total+" جنيه";
+    window.open("https://wa.me/201152931680?text="+msg);
+}
+function toggleDark(){
+    document.body.classList.toggle("dark");
+}
+</script>
+
+</body>
+</html>
